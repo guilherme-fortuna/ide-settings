@@ -1,4 +1,7 @@
+
 # ```Aliases Git```<br>
+
+C:\Program Files\Git\etc\profile.d
 
 #### #Terminal
 ``````alias c='clear'``````<br>
