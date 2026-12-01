@@ -1,0 +1,22 @@
+# IDE — VS Code e forks
+
+`settings.json` por stack. Servem para o VS Code e para os editores baseados nele (Antigravity IDE, Cursor).
+
+| Arquivo | Para quê |
+|---|---|
+| [`vscode/default.json`](vscode/default.json) | Base geral: terminal (Git Bash no Windows), tema e editor |
+| [`vscode/laravel-settings.json`](vscode/laravel-settings.json) | Projetos Laravel/PHP (phpfmt, formatação de PHP) |
+| [`vscode/react-settings.json`](vscode/react-settings.json) | Projetos React/front-end |
+
+## Onde colar
+
+Abra a paleta de comandos (`Ctrl+Shift+P` no Windows, `Cmd+Shift+P` no macOS) → **Preferences: Open User Settings (JSON)** e cole o conteúdo do arquivo. Para valer só num projeto, use `.vscode/settings.json` dentro dele.
+
+| Sistema | Arquivo de configurações do usuário |
+|---|---|
+| Windows | `%APPDATA%\Code\User\settings.json` |
+| macOS | `~/Library/Application Support/Code/User/settings.json` |
+
+Nos forks, troque `Code` pelo nome do editor na pasta (por exemplo `Cursor`).
+
+O `default.json` tem caminhos do Windows (`C:\Program Files\Git\bin\bash.exe`); no macOS esses campos são ignorados.
