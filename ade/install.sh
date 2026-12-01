@@ -5,13 +5,13 @@
 # então editar o SKILL.md e dar `git pull` já atualiza todos.
 #
 # Uso:
-#   ./agent-skills/install.sh            # liga as skills deste repo
-#   ./agent-skills/install.sh --orca     # também instala a skill `orchestration` do Orca (via npx)
-#   ./agent-skills/install.sh --unlink   # remove os links criados por este script
+#   ./ade/install.sh            # liga as skills de ade/skills/
+#   ./ade/install.sh --orca     # também instala a skill `orchestration` do Orca (via npx)
+#   ./ade/install.sh --unlink   # remove os links criados por este script
 
 set -euo pipefail
 
-REPO_SKILLS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_SKILLS="$(cd "$(dirname "${BASH_SOURCE[0]}")/skills" && pwd)"
 
 # Pastas globais de skills de cada agente.
 TARGETS=(

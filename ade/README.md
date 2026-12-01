@@ -1,23 +1,23 @@
-# Agent skills
+# ADE — ambiente de desenvolvimento com agentes
 
 Skills no formato `SKILL.md` (padrão aberto de Agent Skills), compartilhadas entre Claude Code, Codex, Antigravity CLI e Cursor.
 
 | Skill | Para quê |
 |---|---|
-| [`orquestrar-orca`](orquestrar-orca/SKILL.md) | Orquestrar uma demanda no Orca: calcula a complexidade de cada tarefa e escolhe o agente mais barato que dá conta |
+| [`orquestrar-orca`](skills/orquestrar-orca/SKILL.md) | Orquestrar uma demanda no Orca: calcula a complexidade de cada tarefa e escolhe o agente mais barato que dá conta |
 
 ## Instalar
 
 ```bash
 cd ~/Herd/ide-settings
-./agent-skills/install.sh --orca
+./ade/install.sh --orca
 ```
 
 - Sem `--orca`, só liga as skills deste repo.
 - Com `--orca`, também instala a skill `orchestration` do Orca, que ensina os comandos `orca orchestration` ao orquestrador. Precisa do Node.js (`npx`).
 - `--unlink` remove os links criados pelo script.
 
-O script não copia nada: cria um link simbólico de cada skill em cada pasta abaixo. Para atualizar, edite o `SKILL.md` aqui (ou dê `git pull`) e todos os agentes já enxergam a mudança.
+O script não copia nada: cria um link simbólico de cada skill de `ade/skills/` em cada pasta abaixo. Skill nova = uma pasta nova em `ade/skills/<nome>/SKILL.md` e rodar o script de novo. Para atualizar, edite o `SKILL.md` aqui (ou dê `git pull`) e todos os agentes já enxergam a mudança.
 
 | Agente | Pasta global | Como chamar a skill |
 |---|---|---|
