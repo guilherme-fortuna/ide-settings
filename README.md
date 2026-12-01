@@ -48,3 +48,11 @@ C:\Program Files\Git\etc\profile.d
 ```alias at='a test'```<br>
 ```alias atf='a test --filter= '```<br>
 ```alias avc='a view:clear; a cache:clear; a config:clear'```<br>
+
+# ```Agent skills```<br>
+
+Skills compartilhadas entre Claude Code, Codex, Antigravity e Cursor (ex.: `orquestrar-orca`, para orquestrar demandas no Orca). Instalação e uso em [agent-skills/README.md](agent-skills/README.md).
+
+```bash
+./agent-skills/install.sh --orca
+```
