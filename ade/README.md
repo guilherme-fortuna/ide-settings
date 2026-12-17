@@ -8,29 +8,45 @@ Skills no formato `SKILL.md` (padrão aberto de Agent Skills), compartilhadas en
 
 | Documento | Para quê |
 |---|---|
-| [`modelos-por-tarefa.md`](modelos-por-tarefa.md) | Quais modelos usar em cada tipo de tarefa e o cálculo |
+| [`modelos-por-tarefa.md`](modelos-por-tarefa.md) | Histórico de benchmarks, custos e escolhas por tarefa |
 
 ## Instalar
 
+Na raiz do clone, use o instalador do seu sistema. Por padrão, ele vincula as skills deste repositório. Para instalar também a skill oficial `orchestration`, use a opção `--orca` ou `-Orca`. Essa etapa usa o `npx` do Node.js.
+
+### Linux
+
 ```bash
-cd ~/Herd/ide-settings
-./ade/install.sh --orca
+bash ./ade/install-linux.sh
+# Se a skill oficial do Orca estiver faltando
+bash ./ade/install-linux.sh --orca
 ```
 
-- Sem `--orca`, só liga as skills deste repo.
-- Com `--orca`, também instala a skill `orchestration` do Orca, que ensina os comandos `orca orchestration` ao orquestrador. Precisa do Node.js (`npx`).
-- `--unlink` remove os links criados pelo script.
-- `--patch-orca` só reaplica a correção de segurança nas skills do Orca (veja abaixo).
+### macOS
+
+```bash
+bash ./ade/install-macos.sh
+# Se a skill oficial do Orca estiver faltando
+bash ./ade/install-macos.sh --orca
+```
+
+Os dois arquivos usam o instalador compartilhado `ade/install.sh` e aceitam `--unlink` para remover os links criados e `--patch-orca` para reaplicar a correção descrita abaixo. A etapa de correção usa Perl.
 
 ### Windows
 
-No PowerShell, na pasta do repositório:
+Abra `ade/install-windows.cmd` pelo Explorer ou rode da raiz do repositório em um CMD aberto:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\ade\install.ps1 -Orca
+```cmd
+.\ade\install-windows.cmd
 ```
 
-- As opções são as mesmas: `-Orca`, `-Unlink` e `-PatchOrca`.
+O arquivo mantém a janela aberta para você ler o resultado. Para chamar o PowerShell diretamente, por exemplo em automação:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\ade\install.ps1
+```
+
+- Os dois arquivos aceitam `-Orca`, `-Unlink` e `-PatchOrca`.
 - No lugar de links simbólicos, o script cria *junctions* (links de pasta), que não pedem administrador nem Modo de Desenvolvedor.
 - As pastas são as mesmas, dentro de `%USERPROFILE%` (`.agents\skills`, `.claude\skills`, `.codex\skills`, `.gemini\skills`).
 
@@ -42,10 +58,9 @@ Com `--orca`, o script instala a skill e já troca essas instruções por "infor
 
 Depois de `npx skills update` ou de atualizar o Orca, a instrução original volta. Rode de novo:
 
-```bash
-./ade/install.sh --patch-orca                                    # macOS/Linux
-powershell -ExecutionPolicy Bypass -File .\ade\install.ps1 -PatchOrca  # Windows
-```
+- Linux — `bash ./ade/install-linux.sh --patch-orca`
+- macOS — `bash ./ade/install-macos.sh --patch-orca`
+- Windows — `.\ade\install-windows.cmd -PatchOrca`
 
 Se aparecer `ATENÇÃO … ainda manda escalar permissões`, o texto do Orca mudou e a correção precisa ser revista à mão. O guia que o binário imprime (`orca skills get …`) não é alterado: mantenha os agentes pedindo aprovação ao usar o Orca.
 
@@ -75,7 +90,33 @@ O orquestrador precisa das duas skills:
 - `orchestration` (do Orca): **como** despachar (comandos, tarefas, mensagens).
 - `orquestrar-orca` (daqui): **para quem** despachar (categoria, complexidade e escolha do agente).
 
-Prefira Claude ou Codex como orquestrador. O Gemini 3.8 Flash funciona melhor como worker.
+Abra o Codex como orquestrador. Os workers deste setup são Cursor e Codex. A skill escolhe o modelo por categoria e dificuldade. Quando a escolha for Gemini 4 Neon, ele roda pelo Cursor.
+
+### Primeiro uso do Cursor em um workspace
+
+Antes do primeiro despacho, abra um terminal comum na pasta exata em que o
+worker será iniciado e digite o comando manualmente. Use a mesma máquina e o
+mesmo perfil local que o Orca usará para executar o Cursor. Por exemplo, no
+PowerShell:
+
+```powershell
+Set-Location -LiteralPath 'C:\caminho\do\workspace'
+cursor-agent
+```
+
+Se o seu instalador expõe o comando como `agent`, use esse nome. No Linux ou no
+macOS, entre na pasta com `cd` e execute o mesmo comando. Confirme a confiança
+no prompt do Cursor somente se você confia no conteúdo da pasta. Depois de
+entrar na sessão, feche-a e volte ao Orca. Em outro computador, perfil ou
+caminho de clone ou worktree, verifique a aprovação novamente.
+
+Se aparecer `Workspace Trust Required`, use o caminho em `workspacePath` no
+erro do Orca para fazer a aprovação. O bloqueio acontece antes de o worker
+receber a tarefa, inclusive ao selecionar Gemini pelo Cursor. Depois de
+aprovar e de o despacho anterior constar como encerrado, o coordenador pode
+repetir a mesma tarefa usando `--retry-of` com o mesmo workspace, agente e
+modelo. O fluxo mantém a confirmação interativa do Cursor e dispensa flags de
+aprovação automática.
 
 ## Não faça
 
@@ -83,4 +124,4 @@ Prefira Claude ou Codex como orquestrador. O Gemini 3.8 Flash funciona melhor co
 
 ## Ajustar a escolha de agentes
 
-A seção 3 do `SKILL.md` e o [`modelos-por-tarefa.md`](modelos-por-tarefa.md) definem qual agente atende cada categoria e dificuldade. Eles são editados juntos: ao trocar de modelo, atualize os dois, conferindo os IDs com `orca agent installed`.
+A seção 3 do [`SKILL.md`](skills/orquestrar-orca/SKILL.md) define a ordem de despacho por categoria e dificuldade. Confira os IDs disponíveis no ambiente com `orca agent installed --json`.
