@@ -75,7 +75,7 @@ O orquestrador precisa das duas skills:
 - `orchestration` (do Orca): **como** despachar (comandos, tarefas, mensagens).
 - `orquestrar-orca` (daqui): **para quem** despachar (categoria, complexidade e escolha do agente).
 
-Prefira Claude ou Codex como orquestrador. O Gemini 3.8 Flash funciona melhor como worker.
+Prefira Claude ou Codex como orquestrador. Os Gemini funcionam melhor como workers.
 
 ## Não faça
 
