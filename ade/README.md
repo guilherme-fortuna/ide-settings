@@ -75,7 +75,7 @@ O orquestrador precisa das duas skills:
 - `orchestration` (do Orca): **como** despachar (comandos, tarefas, mensagens).
 - `orquestrar-orca` (daqui): **para quem** despachar (categoria, complexidade e escolha do agente).
 
-Prefira Claude ou Codex como orquestrador. Os Gemini funcionam melhor como workers.
+Prefira Claude como orquestrador. Os Gemini funcionam melhor como workers.
 
 ## Não faça
 
@@ -83,4 +83,4 @@ Prefira Claude ou Codex como orquestrador. Os Gemini funcionam melhor como worke
 
 ## Ajustar a escolha de agentes
 
-A seção 3 do `SKILL.md` e o [`modelos-por-tarefa.md`](modelos-por-tarefa.md) definem qual agente atende cada categoria e dificuldade. Eles são editados juntos: ao trocar de modelo, atualize os dois, conferindo os IDs com `orca agent installed`.
+As seções 3 e 4 do `SKILL.md` e o [`modelos-por-tarefa.md`](modelos-por-tarefa.md) definem qual agente atende cada categoria e dificuldade. Eles são editados juntos: ao trocar de modelo, atualize os dois, conferindo os IDs com `orca agent models`.

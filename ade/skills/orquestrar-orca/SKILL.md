@@ -30,52 +30,60 @@ Some os pontos de cada critério:
 
 ## 3. Escolha o agente
 
-Escolha pela **categoria + dificuldade**. As 10 categorias: `complex_impl` (implementação complexa), `small_change` (mudança pequena), `frontend` (tela), `tests` (testes), `debugging` (depuração), `refactor` (refatoração ampla), `review` (revisão), `research` (pesquisa), `docs` (documentação) e `large_codebase` (base grande).
+Só há duas assinaturas: **Claude** e **Antigravity**. Escolha pela **categoria + dificuldade**. As 10 categorias: `complex_impl` (implementação complexa), `small_change` (mudança pequena), `frontend` (tela), `tests` (testes), `debugging` (depuração), `refactor` (refatoração ampla), `review` (revisão), `research` (pesquisa), `docs` (documentação) e `large_codebase` (base grande).
 
-| Categoria | 1ª | 2ª | 3ª | Dificuldade alta | Evitar |
-|---|---|---|---|---|---|
-| `complex_impl` | Claude Sonnet 5.6 | Gemini 4 Hydrogen | GPT-6.2 Sol | Claude Opus 5.6 | Claude Haiku, GPT-6 Luna |
-| `small_change` | Claude Haiku 5.5 | GPT-6 Luna | Gemini 4 Hydrogen | Claude Sonnet 5.6 | Gemini 4 Carbon, GPT-6.3 Astra, Claude Fable 5.2 |
-| `frontend` | Gemini 4 Hydrogen | Claude Sonnet 5.6 | GPT-6.1 Terra | Claude Sonnet 5.6 | — |
-| `tests` | Gemini 4 Hydrogen | Claude Sonnet 5.6 | GPT-6 Luna | GPT-6.2 Sol | — |
-| `debugging` | Claude Sonnet 5.6 | GPT-6.2 Sol | Gemini 4 Neon | Gemini 4 Carbon | — |
-| `refactor` | GPT-6.2 Sol | Gemini 4 Neon | Gemini 4 Carbon | Gemini 4 Carbon | Claude Haiku, GPT-6 Luna |
-| `review` | Claude Sonnet 5.6 | GPT-6.2 Sol | Gemini 4 Neon | Gemini 4 Carbon | — |
-| `research` | Gemini 4 Hydrogen | Claude Sonnet 5.6 | Gemini 4 Carbon | Gemini 4 Carbon | — |
-| `docs` | Claude Sonnet 5.6 | GPT-6 Luna | GPT-6.1 Terra | Claude Sonnet 5.6 | — |
-| `large_codebase` | Gemini 4 Hydrogen | Gemini Helium | GPT-6.2 Sol | Gemini 4 Carbon | Claude Haiku, GPT-6 Luna |
+| Categoria | 1ª | 2ª | 3ª | Dificuldade alta |
+|---|---|---|---|---|
+| `complex_impl` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
+| `small_change` | Claude Sonnet 5.6 · low | Claude Haiku 5.5 · xhigh | Gemini Helium · high | Claude Sonnet 5.6 · high |
+| `frontend` | Claude Sonnet 5.6 · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · high | Claude Opus 5.6 · high |
+| `tests` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
+| `debugging` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · high |
+| `refactor` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
+| `review` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini 4 Hydrogen · high | Claude Opus 5.6 · high |
+| `research` | Gemini Helium · xhigh | Gemini 4 Neon · high | Claude Sonnet 5.6 · high | Gemini 4 Neon · high |
+| `docs` | Claude Sonnet 5.6 · medium | Gemini 4 Hydrogen · high | Claude Haiku 5.5 · xhigh | Claude Sonnet 5.6 · high |
+| `large_codebase` | Gemini 4 Neon · high | Claude Sonnet 5.6 · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · xhigh |
 
-Astra e Fable (custo 5) ficam no fim de toda lista em que não estão em Evitar, Astra antes de Fable: uso pontual (veja as regras). Nenhum dos dois entra na dificuldade alta.
+O **nível de esforço faz parte da escolha**: use exatamente o da tabela. Os Gemini caem muito em `medium` e `low`.
 
-| Modelo | Capacidade | Forte em (`*` = estimado) | Flags do Orca |
+| Agente | Nota (0–100) | US$/tarefa | Flags do Orca |
 |---|---|---|---|
-| Claude Fable 5.2 · high | 4,9 | `complex_impl`, `research`, `debugging*`, `large_codebase*`, `refactor*`, `review*` | `--agent claude --model fable --effort high` |
-| GPT-6.3 Astra · high | 4,8* | `complex_impl`, `frontend`, `research`, `refactor`, `debugging*`, `review*`, `large_codebase*` | `--agent codex --model gpt-6.3-astra --effort high` |
-| Claude Opus 5.6 · xhigh | 4,6* | `complex_impl` (só entra nesta categoria) | `--agent claude --model opus --effort xhigh` |
-| Gemini 4 Carbon · medium | 4,6* | `complex_impl`, `debugging`, `research`, `refactor*`, `large_codebase*`, `review*` | `--agent antigravity --model gemini-4-carbon-medium` |
-| GPT-6.2 Sol · medium | 4,3 | `complex_impl`, `debugging`, `refactor*`, `tests*`, `review*`, `large_codebase*` | `--agent codex --model gpt-6.2-sol --effort medium` |
-| Claude Sonnet 5.6 · medium | 4,1* | `complex_impl`, `small_change`, `docs`, `frontend`, `tests*`, `debugging*`, `review*`, `research*` | `--agent claude --model sonnet --effort medium` |
-| Gemini 4 Neon · medium | 3,95* | `complex_impl`, `debugging`, `frontend`, `tests*`, `small_change*`, `refactor*`, `review*`, `large_codebase*` | `--agent antigravity --model gemini-4-neon-medium` |
-| Gemini Helium · medium | 3,7* | `complex_impl*`, `small_change*`, `tests*`, `frontend*`, `debugging*`, `docs*`, `research*`, `large_codebase*` | `--agent antigravity --model gemini-helium-medium` |
-| Gemini 4 Hydrogen · medium | 3,55 | `complex_impl`, `small_change`, `tests`, `frontend`, `debugging*`, `docs*`, `research*`, `large_codebase*` | `--agent antigravity --model gemini-4-hydrogen-medium` |
-| GPT-6.1 Terra · medium | 3,5 | `frontend`, `small_change`, `docs`, `tests*`, `research*`, `complex_impl*` | `--agent codex --model gpt-6.1-terra --effort medium` |
-| Claude Haiku 5.5 · xhigh | 2,6 | `small_change`, `docs*`, `research*` | `--agent claude --model claude-haiku-5-5 --effort xhigh` |
-| GPT-6 Luna · medium | 2,4 | `small_change`, `docs`, `research*`, `tests*` | `--agent codex --model gpt-6-luna --effort medium` |
+| Claude Opus 5.6 · high | 58,7 | 2,06 | `--agent claude --model opus --effort high` |
+| Gemini 4 Neon · xhigh | 58,8 | 9,96 | `--agent antigravity --model gemini-4-neon --effort xhigh` |
+| Gemini 4 Neon · high | 55,2 | 4,10 | `--agent antigravity --model gemini-4-neon --effort high` |
+| Claude Sonnet 5.6 · high | 53,6 | 1,00 | `--agent claude --model sonnet --effort high` |
+| Gemini 4 Hydrogen · high | 50,4 | 2,25 | `--agent antigravity --model gemini-4-hydrogen --effort high` |
+| Claude Sonnet 5.6 · medium | 50,2 | 0,66 | `--agent claude --model sonnet --effort medium` |
+| Gemini Helium · xhigh | 50,1 | 1,72 | `--agent antigravity --model gemini-helium --effort xhigh` |
+| Claude Sonnet 5.6 · low | 48,5 | 0,51 | `--agent claude --model sonnet --effort low` |
+| Gemini Helium · high | 46,9 | 1,27 | `--agent antigravity --model gemini-helium --effort high` |
+| Claude Haiku 5.5 · xhigh | sem medição | — | `--agent claude --model claude-haiku-5-5 --effort xhigh` |
+| Gemini 4 Carbon · high (reserva) | 55,5 | 9,75 | `--agent antigravity --model gemini-4-carbon --effort high` |
+| Claude Fable 5.2 · high (só a pedido) | 58,2 | 7,51 | `--agent claude --model fable --effort high` |
 
 Regras:
-- Dificuldade baixa ou média → a 1ª da categoria.
-- Dificuldade alta ou tarefa crítica → a coluna **Dificuldade alta**: o de maior capacidade entre os fortes na categoria, sem contar os de custo 5.
-- Claude Opus 5.6 só é worker em `complex_impl` de dificuldade alta ou crítica; se ele falhar, o próximo é o Gemini 4 Carbon.
-- GPT-6.3 Astra (custo 5): uso pontual, só a pedido do usuário ou depois que os fortes da categoria falharam numa tarefa crítica ou alta. Confira a cota.
-- Claude Fable 5.2 (custo 5): só a pedido do usuário.
-- Empate → o mais barato, depois o mais rápido e, por fim, o que já tem histórico (Hydrogen antes do Helium).
+- Dificuldade média → a 1ª da categoria.
+- Dificuldade baixa → a 1ª da categoria; se ela for o Sonnet `high`, use o Sonnet `medium`.
+- Dificuldade alta ou tarefa crítica → a coluna **Dificuldade alta**.
+- Cota do Claude ou do Antigravity no fim → a primeira opção da linha que seja da outra assinatura.
+- Claude Opus 5.6 só é worker na dificuldade alta ou crítica de `complex_impl`, `frontend`, `tests`, `refactor` e `review`.
+- Claude Haiku 5.5: nunca em `complex_impl`, `refactor` ou `large_codebase`.
+- Gemini 4 Carbon: só como reserva na escalada. Empata com o Neon `high` e custa mais que o dobro.
+- Claude Fable 5.2: só a pedido do usuário.
 - Revisão de código, revisão de segurança e depuração de causa desconhecida: no mínimo **média**.
 
-Cálculo completo e ordem inteira de cada categoria: `ade/modelos-por-tarefa.md` no repositório ide-settings.
+Cálculo, pesos e fontes: `ade/modelos-por-tarefa.md` no repositório ide-settings.
 
 ## 4. Escalada
 
-Worker falhou ou entregou errado: refaça com o próximo da lista da categoria, ou com o de maior capacidade se a falha foi por dificuldade, sempre com `--retry-of` e nunca no mesmo agente sem motivo novo. Não use o seu próprio modelo como worker, a não ser que as opções da categoria já tenham falhado. Exceção: o Opus 5.6 em `complex_impl` de dificuldade alta ou crítica; se ele falhar, o próximo é o Gemini 4 Carbon.
+Worker falhou ou entregou errado: refaça com o próximo da linha da categoria, ou com o da coluna **Dificuldade alta** se a falha foi por dificuldade. Sempre com `--retry-of` e nunca no mesmo agente sem motivo novo.
+
+Se o da **Dificuldade alta** falhar:
+- Opus `high` → Neon `xhigh`.
+- Neon `high` → Neon `xhigh`.
+- Neon `xhigh` → Carbon `high`.
+- Sonnet `high` (em `small_change` e `docs`) → Neon `high`.
 
 ## 5. Spec do worker
 
