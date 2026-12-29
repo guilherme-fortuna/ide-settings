@@ -30,20 +30,20 @@ Some os pontos de cada critério:
 
 ## 3. Escolha o agente
 
-Só há duas assinaturas: **Claude** e **Antigravity**. Escolha pela **categoria + dificuldade**. As 10 categorias: `complex_impl` (implementação complexa), `small_change` (mudança pequena), `frontend` (tela), `tests` (testes), `debugging` (depuração), `refactor` (refatoração ampla), `review` (revisão), `research` (pesquisa), `docs` (documentação) e `large_codebase` (base grande).
+Só há duas assinaturas: **Claude** e **Antigravity**. O trabalho se divide entre as duas: **Antigravity no simples, Claude no complexo**. Escolha pela **categoria + dificuldade**. As 10 categorias: `complex_impl` (implementação complexa), `small_change` (mudança pequena), `frontend` (tela), `tests` (testes), `debugging` (depuração), `refactor` (refatoração ampla), `review` (revisão), `research` (pesquisa), `docs` (documentação) e `large_codebase` (base grande).
 
-| Categoria | 1ª | 2ª | 3ª | Dificuldade alta |
-|---|---|---|---|---|
-| `complex_impl` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
-| `small_change` | Claude Sonnet 5.6 · low | Claude Haiku 5.5 · xhigh | Gemini Helium · high | Claude Sonnet 5.6 · high |
-| `frontend` | Claude Sonnet 5.6 · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · high | Claude Opus 5.6 · high |
-| `tests` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
-| `debugging` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · high |
-| `refactor` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
-| `review` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini 4 Hydrogen · high | Claude Opus 5.6 · high |
-| `research` | Gemini Helium · xhigh | Gemini 4 Neon · high | Claude Sonnet 5.6 · high | Gemini 4 Neon · high |
-| `docs` | Claude Sonnet 5.6 · medium | Gemini 4 Hydrogen · high | Claude Haiku 5.5 · xhigh | Claude Sonnet 5.6 · high |
-| `large_codebase` | Gemini 4 Neon · high | Claude Sonnet 5.6 · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · xhigh |
+| Categoria | Baixa (0–3) | Média (4–7) | Alta (8–12) ou crítica |
+|---|---|---|---|
+| `complex_impl` | Gemini Helium · xhigh | **Claude Sonnet 5.6 · high** | **Claude Opus 5.6 · high** |
+| `small_change` | Gemini Helium · high | Gemini 4 Hydrogen · high | **Claude Sonnet 5.6 · high** |
+| `frontend` | Gemini 4 Hydrogen · high | Gemini 4 Hydrogen · high | **Claude Sonnet 5.6 · high** |
+| `tests` | Gemini Helium · xhigh | Gemini 4 Neon · high | **Claude Sonnet 5.6 · high** |
+| `debugging` | Gemini 4 Hydrogen · high | Gemini 4 Neon · high | **Claude Opus 5.6 · high** |
+| `refactor` | Gemini Helium · xhigh | **Claude Sonnet 5.6 · high** | **Claude Opus 5.6 · high** |
+| `review` | — (mínimo média) | Gemini 4 Neon · high | **Claude Opus 5.6 · high** |
+| `research` | Gemini Helium · xhigh | Gemini Helium · xhigh | Gemini 4 Neon · high |
+| `docs` | Gemini 4 Hydrogen · high | Gemini 4 Hydrogen · high | **Claude Sonnet 5.6 · high** |
+| `large_codebase` | Gemini 4 Hydrogen · high | Gemini 4 Neon · high | Gemini 4 Neon · xhigh |
 
 O **nível de esforço faz parte da escolha**: use exatamente o da tabela. Os Gemini caem muito em `medium` e `low`.
 
@@ -54,36 +54,31 @@ O **nível de esforço faz parte da escolha**: use exatamente o da tabela. Os Ge
 | Gemini 4 Neon · high | 55,2 | 4,10 | `--agent antigravity --model gemini-4-neon --effort high` |
 | Claude Sonnet 5.6 · high | 53,6 | 1,00 | `--agent claude --model sonnet --effort high` |
 | Gemini 4 Hydrogen · high | 50,4 | 2,25 | `--agent antigravity --model gemini-4-hydrogen --effort high` |
-| Claude Sonnet 5.6 · medium | 50,2 | 0,66 | `--agent claude --model sonnet --effort medium` |
 | Gemini Helium · xhigh | 50,1 | 1,72 | `--agent antigravity --model gemini-helium --effort xhigh` |
-| Claude Sonnet 5.6 · low | 48,5 | 0,51 | `--agent claude --model sonnet --effort low` |
 | Gemini Helium · high | 46,9 | 1,27 | `--agent antigravity --model gemini-helium --effort high` |
 | Claude Haiku 5.5 · xhigh | sem medição | — | `--agent claude --model claude-haiku-5-5 --effort xhigh` |
-| Gemini 4 Carbon · high (reserva) | 55,5 | 9,75 | `--agent antigravity --model gemini-4-carbon --effort high` |
 | Claude Fable 5.2 · high (só a pedido) | 58,2 | 7,51 | `--agent claude --model fable --effort high` |
 
 Regras:
-- Dificuldade média → a 1ª da categoria.
-- Dificuldade baixa → a 1ª da categoria; se ela for o Sonnet `high`, use o Sonnet `medium`.
-- Dificuldade alta ou tarefa crítica → a coluna **Dificuldade alta**.
-- Cota do Claude ou do Antigravity no fim → a primeira opção da linha que seja da outra assinatura.
-- Claude Opus 5.6 só é worker na dificuldade alta ou crítica de `complex_impl`, `frontend`, `tests`, `refactor` e `review`.
-- Claude Haiku 5.5: nunca em `complex_impl`, `refactor` ou `large_codebase`.
-- Gemini 4 Carbon: só como reserva na escalada. Empata com o Neon `high` e custa mais que o dobro.
-- Claude Fable 5.2: só a pedido do usuário.
+- Use a célula da categoria com a faixa da seção 2. Tarefa crítica → coluna **Alta**.
 - Revisão de código, revisão de segurança e depuração de causa desconhecida: no mínimo **média**.
+- Claude Opus 5.6: só onde a coluna **Alta** o indica ou na escalada.
+- Claude Haiku 5.5: só como substituto (abaixo), em `small_change` e `docs`.
+- Claude Fable 5.2: só a pedido do usuário.
+
+Cota no fim:
+- **Claude:** Sonnet → Neon `high`; Opus → Neon `xhigh`.
+- **Antigravity:** `small_change` e `docs` → Haiku `xhigh`; nas demais, Sonnet `high`.
 
 Cálculo, pesos e fontes: `ade/modelos-por-tarefa.md` no repositório ide-settings.
 
 ## 4. Escalada
 
-Worker falhou ou entregou errado: refaça com o próximo da linha da categoria, ou com o da coluna **Dificuldade alta** se a falha foi por dificuldade. Sempre com `--retry-of` e nunca no mesmo agente sem motivo novo.
+Worker falhou ou entregou errado: suba para a coluna seguinte da mesma categoria. Se for o mesmo agente, pule para a próxima. Sempre com `--retry-of` e nunca no mesmo agente sem motivo novo.
 
-Se o da **Dificuldade alta** falhar:
-- Opus `high` → Neon `xhigh`.
-- Neon `high` → Neon `xhigh`.
-- Neon `xhigh` → Carbon `high`.
-- Sonnet `high` (em `small_change` e `docs`) → Neon `high`.
+Se o da coluna **Alta** falhar:
+- Claude (Opus ou Sonnet) → Neon `xhigh`.
+- Neon → Opus `high`.
 
 ## 5. Spec do worker
 

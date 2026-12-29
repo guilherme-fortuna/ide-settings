@@ -8,26 +8,24 @@ Diz qual modelo usar como worker do Orca em cada tipo de tarefa, e como se chega
 - **Dados:** benchmarks lidos em 28/12/2026 e histórico de tarefas reais do export do Geppetto de 23/11/2026.
 - **Fonte de verdade:** este documento e as seções 3 e 4 da skill [`orquestrar-orca`](skills/orquestrar-orca/SKILL.md). Os dois precisam andar juntos.
 
-Decisões do usuário em 29/12/2026:
-- O Claude Opus 5.6, antes worker só em `complex_impl`, entra também na dificuldade alta de `frontend`, `tests`, `refactor` e `review`.
-- O Sonnet 5.6 `low` passa à frente do Haiku em `small_change`.
+Decisão do usuário em 29/12/2026: **dividir o trabalho entre as duas assinaturas, com o Claude nas tarefas mais complexas**, para não sobrecarregar a cota do Claude.
 
 ## 2. Quem usar em cada categoria
 
-| Categoria | 1ª | 2ª | 3ª | Dificuldade alta |
-|---|---|---|---|---|
-| `complex_impl` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
-| `small_change` | Claude Sonnet 5.6 · low | Claude Haiku 5.5 · xhigh | Gemini Helium · high | Claude Sonnet 5.6 · high |
-| `frontend` | Claude Sonnet 5.6 · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · high | Claude Opus 5.6 · high |
-| `tests` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
-| `debugging` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · high |
-| `refactor` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini Helium · xhigh | Claude Opus 5.6 · high |
-| `review` | Claude Sonnet 5.6 · high | Gemini 4 Neon · high | Gemini 4 Hydrogen · high | Claude Opus 5.6 · high |
-| `research` | Gemini Helium · xhigh | Gemini 4 Neon · high | Claude Sonnet 5.6 · high | Gemini 4 Neon · high |
-| `docs` | Claude Sonnet 5.6 · medium | Gemini 4 Hydrogen · high | Claude Haiku 5.5 · xhigh | Claude Sonnet 5.6 · high |
-| `large_codebase` | Gemini 4 Neon · high | Claude Sonnet 5.6 · high | Gemini 4 Hydrogen · high | Gemini 4 Neon · xhigh |
+| Categoria | Baixa (0–3) | Média (4–7) | Alta (8–12) ou crítica |
+|---|---|---|---|
+| `complex_impl` | Gemini Helium · xhigh | **Claude Sonnet 5.6 · high** | **Claude Opus 5.6 · high** |
+| `small_change` | Gemini Helium · high | Gemini 4 Hydrogen · high | **Claude Sonnet 5.6 · high** |
+| `frontend` | Gemini 4 Hydrogen · high | Gemini 4 Hydrogen · high | **Claude Sonnet 5.6 · high** |
+| `tests` | Gemini Helium · xhigh | Gemini 4 Neon · high | **Claude Sonnet 5.6 · high** |
+| `debugging` | Gemini 4 Hydrogen · high | Gemini 4 Neon · high | **Claude Opus 5.6 · high** |
+| `refactor` | Gemini Helium · xhigh | **Claude Sonnet 5.6 · high** | **Claude Opus 5.6 · high** |
+| `review` | — (mínimo média) | Gemini 4 Neon · high | **Claude Opus 5.6 · high** |
+| `research` | Gemini Helium · xhigh | Gemini Helium · xhigh | Gemini 4 Neon · high |
+| `docs` | Gemini 4 Hydrogen · high | Gemini 4 Hydrogen · high | **Claude Sonnet 5.6 · high** |
+| `large_codebase` | Gemini 4 Hydrogen · high | Gemini 4 Neon · high | Gemini 4 Neon · xhigh |
 
-- Dificuldade média → a 1ª. Dificuldade baixa → a 1ª, trocando Sonnet `high` por `medium`.
+- Em negrito, as células do Claude: 2 das 10 na média e 8 das 10 na alta. Na baixa, nenhuma.
 - As flags do Orca de cada agente e a ordem de escalada estão na [skill](skills/orquestrar-orca/SKILL.md).
 
 ## 3. Os benchmarks
@@ -103,13 +101,17 @@ Sonnet 5.6 · high em complex_impl: 0,60 × 51,1 + 0,40 × 58,1 = 53,9
 
 Compare só dentro da mesma coluna: `frontend` e `research` usam o LiveBench, que tem outra escala.
 
-A nota não decide sozinha. Também pesam custo por tarefa, histórico e o uso das duas assinaturas, e a ordem final é um julgamento:
+A nota não decide sozinha. Também pesam o custo por tarefa, o histórico e a divisão entre as assinaturas:
 
-- **Sonnet `high` em 1º** na maioria: fica perto do topo por cerca de US$ 1,00 e tem o maior histórico.
-- **Neon `high` em 1º em `large_codebase`** e **Helium `xhigh` em 1º em `research`**: superam o Sonnet `high`.
-- **Opus `high` na dificuldade alta**: supera o Neon `high` em `complex_impl`, `frontend`, `tests`, `refactor` e `review`. Em relação ao `xhigh`, perde 1 ponto no índice e custa um terço a menos. O `medium` (57,6 a US$ 1,64) é quase empate com o `high` e uma alternativa válida para poupar cota.
-- **Neon `high` na dificuldade alta de `debugging` e `research`**: empata com o Opus e poupa a cota do Claude.
-- **Carbon só de reserva**: empata com o Neon `high` no índice e custa mais que o dobro.
+- **Baixa → sempre Antigravity**, com Helium e Hydrogen, os Gemini mais baratos.
+- **Média → Claude só em `complex_impl` e `refactor`**: o Sonnet `high` supera o Neon `high` por 3,2 e 4,4 pontos.
+- **Média → Neon `high`** em `debugging`, `review` e `large_codebase`, onde supera o Sonnet `high`, e em `tests`, onde perde 1,6 ponto.
+- **Média → Hydrogen `high` em `frontend`**: perde 10 pontos para o Sonnet `high`, mas tem 42 tarefas no histórico, 95% sem retrabalho.
+- **Alta → Opus `high`** em `complex_impl`, `refactor`, `debugging` e `review`. Nas duas últimas o Neon `xhigh` tem nota maior (4,6 e 1,7 pontos), mas custa quase cinco vezes mais por tarefa.
+- **Alta → Sonnet `high`** em `frontend` (a menos de 1 ponto do Opus), `tests`, `small_change` e `docs`, para gastar menos cota que o Opus.
+- **Alta → Neon** em `research` (empata com o Opus) e `large_codebase` (o `xhigh` supera o Opus por 3,7 pontos): são tarefas de leitura.
+- O Opus `medium` (57,6 a US$ 1,64) é quase empate com o `high` e uma alternativa para poupar mais.
+- **Carbon fica fora**: empata com o Neon `high` no índice e custa mais que o dobro.
 - **Fable só a pedido**: não supera o Opus `high` no índice e custa mais de três vezes.
 
 ### Limites
