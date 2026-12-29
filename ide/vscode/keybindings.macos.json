@@ -1,0 +1,10 @@
+// Binds do macOS com o jeito do Windows: Cmd no lugar do Ctrl
+[
+    // Cmd + ` : abre e fecha o terminal
+    { "key": "cmd+`", "command": "workbench.action.terminal.toggleTerminal" },
+    // O mesmo pela posição da tecla (abaixo do Esc), para teclados em que o ` é acento
+    { "key": "cmd+[Backquote]", "command": "workbench.action.terminal.toggleTerminal" },
+
+    // Cmd + R : lista os projetos (pastas) abertos e recentes
+    { "key": "cmd+r", "command": "workbench.action.openRecent" }
+]

@@ -48,3 +48,44 @@ C:\Program Files\Git\etc\profile.d
 ```alias at='a test'```<br>
 ```alias atf='a test --filter= '```<br>
 ```alias avc='a view:clear; a cache:clear; a config:clear'```<br>
+
+# Instalar os aliases
+
+No macOS, no Linux ou no Git Bash, a partir da raiz do repositório:
+
+```bash
+bash shell/instalar-aliases.sh            # liga
+bash shell/instalar-aliases.sh desfazer   # desliga
+```
+
+O terminal lê o `aliases.sh` direto do repositório: para mudar um atalho, edite o arquivo e abra uma aba nova.
+
+# Visual do terminal
+
+zsh com tema preto e ciano: prompt com git (Starship), sugestões do histórico, comandos coloridos e menus de busca.
+
+| Sistema | Instalar | Desfazer |
+|---|---|---|
+| macOS (precisa do Homebrew) | `bash shell/visual-terminal.sh` | `bash shell/visual-terminal.sh desfazer` |
+| Pop!_OS 22.04 e 24.04 (sem `sudo` na frente) | `bash shell/visual-terminal-popos.sh` | `bash shell/visual-terminal-popos.sh desfazer` |
+
+Rode a partir da raiz do repositório. As configurações ficam em `~/.config/terminal`, e o `~/.zshrc` recebe só uma linha, com backup antes.
+
+Depois de instalar:
+
+- **macOS:** feche o terminal com Cmd+Q e abra de novo.
+- **Pop!_OS:** saia da sessão e entre de novo. O shell padrão passa de bash para zsh, que não lê o `~/.bashrc`.
+- **Ícones em quadradinhos:** escolha a fonte `JetBrainsMono Nerd Font` no terminal.
+
+| Atalho | O que faz |
+|---|---|
+| Tab | Menu de completar com busca |
+| Ctrl+R | Busca no histórico |
+| Ctrl+T | Busca arquivos com prévia |
+| `y` | Navega pelas pastas |
+| `lg` | Painel do git (lazygit) |
+| `z nome` | Pula para uma pasta já visitada |
+| `ll`, `la`, `lt` | Listam arquivos com ícones |
+| Ctrl+Option+T | Terminal suspenso (só no Ghostty do macOS) |
+
+O `aliases.sh` também define `ll`, mas, se usar os dois, vale o do visual.
